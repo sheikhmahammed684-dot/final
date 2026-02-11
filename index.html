@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        /* ROMANTIC THEME SETUP */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffdae0; /* Romantic Pink Background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            width: 350px;
+            min-height: 400px;
+        }
+
+        /* IMAGE ABOVE THE QUESTION */
+        #valentine-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        /* THE RUNAWAY BUTTON */
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute; /* Allows movement within the container */
+            left: 190px; /* Default starting position */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <!-- IMAGE ABOVE QUESTION -->
+        <img id="valentine-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp1eXp1eXp1/3ORIOfiwMdnv2Z2Vas/giphy.gif" alt="Cute Valentine">
+        
+        <h1 id="headerText">Will you be my Valentine?</h1>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('mainCard');
+        const headerText = document.getElementById('headerText');
+        const mainImg = document.getElementById('valentine-img');
+
+        function moveButton() {
+            // Get container dimensions so the button stays visible inside the card
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate max X and Y within the white card
+            // We subtract button size and padding to keep it inside
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 20;
+
+            // Generate random positions
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Apply new position relative to the card
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function handleYes() {
+            headerText.innerHTML = "I love you! ❤️ See you soon!";
+            mainImg.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp1eXp1eXp1/l0HlIDueXKHuVUsTe/giphy.gif"; // Success GIF
+            noBtn.style.display = 'none'; // Hide the No button
+            
+            // Optional: Confetti effect could go here
+        }
+    </script>
+</body>
+</html>
